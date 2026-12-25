@@ -195,6 +195,26 @@ export interface CitizenAISummaryOut {
   recommended_priority: PriorityLevel | null
 }
 
+export interface NotificationOut {
+  id: string
+  user_id: string
+  complaint_id: string | null
+  notification_type: string
+  title: string
+  message: string
+  is_read: boolean
+  read_at: string | null
+  created_at: string
+}
+
+export interface UnreadCountOut {
+  unread_count: number
+}
+
+export interface MarkAllReadOut {
+  marked_count: number
+}
+
 export interface PaginatedResponse<T> {
   items: T[]
   total: number

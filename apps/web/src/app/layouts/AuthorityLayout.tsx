@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   BarChart3,
+  Bell,
   Bot,
   CheckSquare,
   ClipboardList,
@@ -33,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/authority/map', label: 'Geographic Intel', Icon: MapIcon, roles: ['field_staff', 'complaint_officer', 'authority_admin'] },
   { to: '/authority/assignments', label: 'Assignments', Icon: UserCheck, roles: ['complaint_officer', 'authority_admin'] },
   { to: '/authority/resolutions', label: 'Resolutions', Icon: CheckSquare, roles: ['field_staff', 'complaint_officer', 'authority_admin'] },
+  { to: '/authority/notifications', label: 'Notifications', Icon: Bell, roles: ['field_staff', 'complaint_officer', 'authority_admin'] },
   { to: '/authority/analytics', label: 'Analytics', Icon: BarChart3, roles: ['complaint_officer', 'authority_admin'] },
   { to: '/authority/staff', label: 'Staff Management', Icon: Users, roles: ['authority_admin'] },
   { to: '/authority/settings', label: 'Settings & Categories', Icon: Settings, roles: ['authority_admin'] },

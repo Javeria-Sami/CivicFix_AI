@@ -122,6 +122,7 @@ export default function App() {
           }
         />
         <Route path="/authority/resolutions" element={<AuthorityResolutionsPage />} />
+        <Route path="/authority/notifications" element={<NotificationsPage authorityMode />} />
         <Route
           path="/authority/analytics"
           element={

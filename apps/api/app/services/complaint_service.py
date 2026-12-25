@@ -32,6 +32,7 @@ from app.schemas.complaint import (
 )
 from app.storage.base import build_storage_key, validate_and_inspect_image
 from app.storage.factory import get_storage_backend
+from app.services.notification_service import stage_notification
 
 MAX_IMAGES_PER_COMPLAINT = 3
 
@@ -102,6 +103,14 @@ def create_complaint(db: Session, actor: User, data: ComplaintCreate) -> Complai
             changed_by=actor.id,
             note="Complaint submitted by citizen.",
         )
+    )
+    stage_notification(
+        db=db,
+        user_id=actor.id,
+        title=f"Complaint {complaint.tracking_code} submitted",
+        message="Your complaint has been saved and queued for review.",
+        notification_type="complaint_submitted",
+        complaint_id=complaint.id,
     )
     db.commit()
     db.refresh(complaint)
@@ -316,6 +325,21 @@ def transition_status(
             note=data.note.strip() if data.note else None,
         )
     )
+    notif_type = (
+        "complaint_resolved"
+        if target == "resolved"
+        else "complaint_rejected"
+        if target == "rejected"
+        else "status_changed"
+    )
+    stage_notification(
+        db=db,
+        user_id=complaint.reporter_id,
+        title=f"Complaint {complaint.tracking_code} updated",
+        message=f"Status changed from '{current}' to '{target}'.",
+        notification_type=notif_type,
+        complaint_id=complaint.id,
+    )
     db.commit()
     db.refresh(complaint)
 
@@ -376,6 +400,23 @@ def assign_complaint(
                 note=f"Assigned to {assignee.full_name}.",
             )
         )
+        stage_notification(
+            db=db,
+            user_id=complaint.reporter_id,
+            title=f"Complaint {complaint.tracking_code} assigned",
+            message="Your complaint has been assigned to a field team for action.",
+            notification_type="status_changed",
+            complaint_id=complaint.id,
+        )
+
+    stage_notification(
+        db=db,
+        user_id=assignee.id,
+        title=f"New task assigned: {complaint.tracking_code}",
+        message="You have been assigned a community complaint. Open Resolutions to view details.",
+        notification_type="complaint_assigned",
+        complaint_id=complaint.id,
+    )
 
     db.commit()
     db.refresh(assignment)

@@ -1,13 +1,22 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
 import { Bell, HelpCircle, LogOut, MapPinned, Menu, PlusCircle, User, X } from 'lucide-react'
 import { useAuth } from '@/features/auth/AuthContext'
+import { notificationsService } from '@/services/complaintsService'
 import { Button } from '@/components/ui/Button'
 
 export function CitizenLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const unreadQuery = useQuery({
+    queryKey: ['notifications', 'unread-count'],
+    queryFn: () => notificationsService.unreadCount(),
+    enabled: Boolean(user && user.role.slug === 'citizen'),
+  })
+  const unreadCount = unreadQuery.data?.unread_count ?? 0
 
   const handleLogout = async () => {
     await logout()
@@ -32,7 +41,7 @@ export function CitizenLayout() {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-2" aria-label="Primary navigation">
+          <nav className="hidden lg:flex items-center gap-2" aria-label="Primary navigation">
             <NavLink to="/map" className={navLinkClass}>
               Community Map
             </NavLink>
@@ -48,7 +57,14 @@ export function CitizenLayout() {
                   My Complaints
                 </NavLink>
                 <NavLink to="/citizen/notifications" className={navLinkClass} aria-label="Notifications">
-                  <Bell className="h-4 w-4 inline" />
+                  <span className="relative inline-flex items-center">
+                    <Bell className="h-4 w-4 inline" />
+                    {unreadCount > 0 && (
+                      <span className="ml-1 rounded-full bg-[#16845B] px-1.5 py-0.2 text-[10px] font-bold text-white">
+                        {unreadCount}
+                      </span>
+                    )}
+                  </span>
                 </NavLink>
                 <NavLink to="/citizen/profile" className={navLinkClass} aria-label="Profile">
                   <User className="h-4 w-4 inline" />
@@ -82,7 +98,7 @@ export function CitizenLayout() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#D0D5DD] text-[#142B45]"
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#D0D5DD] text-[#142B45]"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -91,7 +107,7 @@ export function CitizenLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-[#E7EDF2] bg-white px-4 py-4 space-y-2">
+          <div className="lg:hidden border-t border-[#E7EDF2] bg-white px-4 py-4 space-y-2">
             <NavLink to="/map" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#344054]">
               Community Map
             </NavLink>

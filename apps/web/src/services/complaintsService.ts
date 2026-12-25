@@ -10,11 +10,14 @@ import type {
   ComplaintPublicTrackOut,
   ComplaintStatus,
   DuplicateMatchOut,
+  MarkAllReadOut,
+  NotificationOut,
   PaginatedResponse,
   PriorityLevel,
   PublicMapMarker,
   ResolutionEvidenceOut,
   StatusHistoryOut,
+  UnreadCountOut,
 } from '@/types/api'
 
 export const categoriesService = {
@@ -142,4 +145,18 @@ export const aiService = {
       method: 'PATCH',
       body: JSON.stringify({ review_status: reviewStatus }),
     }),
+}
+
+export const notificationsService = {
+  list: (params: { page?: number; page_size?: number; unread_only?: boolean } = {}) => {
+    const sp = new URLSearchParams()
+    if (params.page) sp.set('page', String(params.page))
+    if (params.page_size) sp.set('page_size', String(params.page_size))
+    if (params.unread_only) sp.set('unread_only', 'true')
+    const qs = sp.toString()
+    return apiRequest<PaginatedResponse<NotificationOut>>(`/notifications${qs ? `?${qs}` : ''}`)
+  },
+  unreadCount: () => apiRequest<UnreadCountOut>('/notifications/unread-count'),
+  markRead: (id: string) => apiRequest<NotificationOut>(`/notifications/${id}/read`, { method: 'PATCH' }),
+  markAllRead: () => apiRequest<MarkAllReadOut>('/notifications/read-all', { method: 'PATCH' }),
 }

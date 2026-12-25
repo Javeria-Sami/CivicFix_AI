@@ -32,3 +32,7 @@
 | Maps | `GET` | `/api/v1/maps/public` | Public | Privacy-safe rounded markers |
 | Maps | `GET` | `/api/v1/maps/authority` | Staff / Officer / Admin | Exact markers + bbox/priority filters |
 | Analytics | `GET` | `/api/v1/analytics/summary` | Officer, Admin | Live counts by status/category/priority |
+| Notifications | `GET` | `/api/v1/notifications` | Authenticated | Paginated notifications scoped to current user (`?unread_only=`) |
+| Notifications | `GET` | `/api/v1/notifications/unread-count` | Authenticated | Unread notification count for current user |
+| Notifications | `PATCH` | `/api/v1/notifications/{notification_id}/read` | Authenticated (Owner) | Mark single owned notification as read (`read_at` UTC) |
+| Notifications | `PATCH` | `/api/v1/notifications/read-all` | Authenticated | Mark all unread notifications for current user as read |

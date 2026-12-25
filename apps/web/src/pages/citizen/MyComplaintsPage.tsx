@@ -46,8 +46,8 @@ export function MyComplaintsPage() {
         </Link>
       </div>
 
-      <div className="rounded-[14px] border border-[#E7EDF2] bg-white p-4 grid gap-3 sm:grid-cols-4">
-        <div className="relative sm:col-span-2">
+      <div className="rounded-[14px] border border-[#E7EDF2] bg-white p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative sm:col-span-2 min-w-0">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#667085]" aria-hidden="true" />
           <input
             type="search"
