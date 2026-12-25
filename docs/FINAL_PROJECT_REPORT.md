@@ -8,33 +8,32 @@
 - **Project Name:** CivicFix AI
 - **Project Category:** Artificial Intelligence / Generative AI / Civic Technology / Web Application
 - **Initial Demonstration Geography:** Peshawar, Khyber Pakhtunkhwa, Pakistan
-- **Institution / University:** `[University Name — To Be Confirmed]`
-- **Department:** `[Department Name — To Be Confirmed]`
-- **Submitted By:** `[Student Name(s) and Registration Number(s) — To Be Confirmed]`
-- **Supervised By:** `[Supervisor Name and Title — To Be Confirmed]`
-- **Submission Date:** December 2026
+- **Institution / University:** Institute of Management Sciences (IMSciences), Peshawar
+- **Department:** Department of Computer Science
+- **Degree / Program:** Computer Science
+- **Submitted By:** Javeria Sami
+- **Registration Number:** 230301409
+- **Supervisor:** Maimoona Khilji
+- **Submission Date:** 28 December 2026
+- **University Logo:** `[Official University Logo — Not Supplied]`
 
 ---
 
 ## Section 2 — Declaration and Approval
 
-**Declaration:**  
-We hereby declare that this project report, titled *"CivicFix AI: An Intelligent Multimodal Community Complaint Classification, Prioritization and Resolution Management System"*, is our own academic work. All external libraries, frameworks, and AI APIs used are duly acknowledged, and all test results, limitations, and verification boundaries are reported honestly.
-
-- **Student Signature(s):** `___________________________` Date: `____________`
-- **Supervisor Approval:** `___________________________` Date: `____________`
+[Insert the official university declaration format and required signatures before final submission.]
 
 ---
 
 ## Section 3 — Acknowledgement
 
-We express our sincere gratitude to `[Supervisor Name]` for guidance throughout the design and engineering of CivicFix AI, to `[Department Name]` for providing the academic framework for this final project, and to `[Family / Peers]` for their encouragement and feedback.
+Gratitude is extended to **Maimoona Khilji** and the **Department of Computer Science, Institute of Management Sciences (IMSciences), Peshawar** for providing the academic framework for this final-year project.
 
 ---
 
 ## Section 4 — Abstract
 
-Community infrastructure issues such as potholes, accumulated garbage, water leaks, blocked drains, and damaged streetlights are frequently reported through fragmented channels that lack structured tracking, duplicate detection, and transparent prioritization. **CivicFix AI** is a full-stack, AI-assisted civic complaint management platform designed for ordinary citizens and municipal staff, using Peshawar, Khyber Pakhtunkhwa as its initial demonstration geography. Built with **React, TypeScript, Tailwind CSS, Leaflet, FastAPI, SQLAlchemy 2.x, Alembic, PostgreSQL/PostGIS, and the Google Gemini API**, the system enables citizens to submit multimodal complaints (text, optional JPEG/PNG/WebP photo, and map pin) and receive a unique tracking code (`CFX-YYYY-XXXXXX`). On the backend, server-side Gemini models perform structured classification, neutral summarization, visible image evidence extraction, and text embedding generation, paired with a hybrid 250-metre PostGIS + cosine-similarity duplicate candidate detector and a deterministic 0–100 priority scoring engine. Crucially, AI outputs remain **advisory**—authorized human officers review recommendations, confirm or dismiss duplicates, assign field staff, and manage official status transitions. At the current stage, 22 backend/E2E/security `pytest` cases pass against in-memory SQLite with mocked Gemini responses, while live PostgreSQL/PostGIS execution, live Gemini evaluation, Node.js frontend build, and cloud deployment remain pending host/cloud infrastructure provisioning.
+Community infrastructure issues such as potholes, accumulated garbage, water leaks, blocked drains, and damaged streetlights are frequently reported through fragmented channels that lack structured tracking, duplicate detection, and transparent prioritization. **CivicFix AI** is a full-stack, AI-assisted civic complaint management platform designed for ordinary citizens and municipal staff, using Peshawar, Khyber Pakhtunkhwa as its initial demonstration geography. Built with **React, TypeScript, Tailwind CSS, Leaflet, FastAPI, SQLAlchemy 2.x, Alembic, PostgreSQL/PostGIS, and the Google Gemini API**, the system enables citizens to submit multimodal complaints (text, optional JPEG/PNG/WebP photo, and map pin) and receive a unique tracking code (`CFX-YYYY-XXXXXX`). On the backend, server-side Gemini models perform structured classification, neutral summarization, visible image evidence extraction, and text embedding generation, paired with a hybrid 250-metre PostGIS + cosine-similarity duplicate candidate detector and a deterministic 0–100 priority scoring engine. Crucially, AI outputs remain **advisory**—authorized human officers review recommendations, confirm or dismiss duplicates, assign field staff, and manage official status transitions. In automated verification, `25` backend/E2E/security `pytest` cases pass against SQLite with mocked Gemini and mocked Supabase REST adapters, `4` frontend schema unit tests pass, `tsc --noEmit` and `vite build` pass with `0` npm vulnerabilities, and real Google Chrome Playwright acceptance passes across Citizen, Officer, Field Staff, and Notification workflows (`0` console errors, `0` HTTP 500s). Live PostgreSQL/PostGIS execution, live Gemini evaluation, live Supabase Storage, and public cloud deployment remain pending external infrastructure provisioning.
 
 ---
 
@@ -73,7 +72,7 @@ Traditional community complaint handling often suffers from four structural chal
 - **In Scope:** Citizen Portal (11 screens), Authority Portal (11 screens), Field Staff mobile resolution queue, FastAPI `/api/v1` backend, 11-entity PostgreSQL/PostGIS schema, private image storage abstraction, server-side Gemini AI pipeline, and deployment manifests (`vercel.json`, `render.yaml`).
 - **Out of Scope:** Autonomous dispatch of physical repair crews, guaranteed repair SLAs, autonomous AI merging/rejection without human review, and public exposure of citizen PII.
 - **Institutional Scope:** Peshawar is the initial demonstration geography; **no official municipal integration** with Peshawar authorities has been established.
-- **Current Environment Limitations:** Node.js/npm, Docker/PostgreSQL+PostGIS, `GEMINI_API_KEY`, and cloud hosting credentials are not provisioned on the current Windows host.
+- **Current Environment Limitations:** Docker/PostgreSQL+PostGIS, `GEMINI_API_KEY`, Supabase credentials, and public cloud hosting credentials are not provisioned on the current Windows host.
 
 ---
 
@@ -214,21 +213,19 @@ Exact recorded results from Phase 3–6 reports (note: Phase 5 & 6 suites are cu
 
 | Phase | Verified Result | Limitation |
 |---|---|---|
-| Phase 3 | **12/12** backend tests passed against SQLite | Live PostgreSQL/PostGIS not verified |
-| Phase 4 | **22** screens implemented in React/TS | Frontend build/browser tests not run (no Node.js) |
-| Phase 5 | **20/20** tests passed with mocked Gemini | Live Gemini evaluation not run (no API key) |
-| Phase 6 | **22/22** backend/E2E/security tests passed (`3.47s`) | Live infrastructure and browser checks blocked |
+| Phases 3–6 | **22/22** backend/E2E/security tests passed; 22 screens implemented | Live external infra pending |
+| Phases 9–12 | Portable Node.js `v22.12.0` build, Chrome Playwright walkthrough, & Notifications API (`/api/v1/notifications*`, Alembic `0003`) | Live PostgreSQL/PostGIS & Gemini pending |
+| Phases 13–17 | Infra/security hardening, React Router `7.18.8` + Zod `4.6.7` (`0` npm vulns), **25/25** pytest + **4/4** frontend unit tests + Chrome Playwright (`0` console errors/500s) | Live DB/Gemini/Supabase/Cloud pending |
 
-Offline Alembic SQL compilation (`alembic upgrade head --sql`) exited with code `0` for `0001_initial_schema` -> `0002_ai_analysis_metadata`.
+Offline Alembic SQL compilation (`alembic upgrade head --sql` and `downgrade 0003_notifications_metadata:base --sql`) exited with code `0` for `0001_initial_schema` -> `0002_ai_analysis_metadata` -> `0003_notifications_metadata`.
 
 ---
 
 ## Section 25 — Results and Discussion
 
-- **Verified Implementation:** Complete FastAPI `/api/v1` backend, 11-entity ORM, 22-screen React/TS frontend, and modular AI/priority/duplicate codebase.
-- **Mock-Tested Functionality:** Full E2E workflows A–H, Argon2id/JWT/RBAC, Pillow upload validation, mocked Gemini classification/summary/image/embedding, duplicate candidate matching, and deterministic priority scoring (`22/22` passed).
-- **Infrastructure-Blocked Functionality:** `npm run build`, browser responsive testing, live PostgreSQL+PostGIS `ST_DWithin`, live Gemini accuracy evaluation, live Supabase Storage, and cloud deployment.
-- **Outstanding Feature:** `/api/v1/notifications` REST endpoint.
+- **Verified Implementation:** Complete FastAPI `/api/v1` backend (including Notifications API), 11-entity ORM, 22-screen React/TS frontend (React Router v7, Zod v4, `0` npm vulnerabilities), and modular AI/priority/duplicate codebase.
+- **Automated & Browser Verification:** `25/25` backend pytest cases pass (SQLite + mocked Gemini + mocked Supabase), `4/4` frontend unit tests pass, `tsc --noEmit` & `vite build` pass, and live Chrome Playwright walkthrough + 4 responsive viewports pass (`0` console errors, `0` HTTP 500s, `16` PNG screenshots).
+- **Infrastructure-Blocked Functionality:** Live PostgreSQL+PostGIS `ST_DWithin`, live Gemini accuracy evaluation, live Supabase Storage, and public cloud deployment.
 
 ---
 
@@ -244,18 +241,16 @@ Prepared manifests (`docs/diagrams/deployment_architecture.mmd`, `docs/DEPLOYMEN
 
 ## Section 27 — Challenges and Limitations
 
-1. Host environment lacks Node.js/npm, Docker/PostgreSQL+PostGIS, `GEMINI_API_KEY`, and cloud credentials.
-2. Windows Application Control policy blocks `psycopg_binary` native DLL on this host (mitigated for SQLite unit tests via lazy engine initialization).
-3. PDF/PPTX generation libraries (`reportlab`, `weasyprint`, `python-pptx`, `pandoc`) are not installed on host.
-4. Notifications REST endpoint (`/api/v1/notifications`) remains unimplemented.
-5. Live Gemini accuracy and live participant usability testing have not yet been performed.
+1. Host environment lacks Docker/PostgreSQL+PostGIS, `GEMINI_API_KEY`, Supabase credentials, and cloud deployment credentials.
+2. Live PostgreSQL/PostGIS spatial execution (`ST_DWithin`) and live Gemini API accuracy evaluation have not yet been performed.
+3. Official university logo and official declaration/signature format are not supplied and remain placeholders.
 
 ---
 
 ## Section 28 — Future Enhancements
 
-- Provision Node.js LTS, PostgreSQL+PostGIS, Supabase Storage, and `GEMINI_API_KEY` for full live verification and Vercel/Render deployment.
-- Implement `/api/v1/notifications` and optional email/SMS alerts.
+- Provision PostgreSQL+PostGIS, Supabase Storage, and `GEMINI_API_KEY` for full live verification and Vercel/Render deployment.
+- Add optional email/SMS notification delivery alongside the implemented in-app notifications feed.
 - Conduct live Gemini evaluation on an expanded Peshawar dataset and real participant usability testing.
 - Add multilingual support (Urdu / Pashto) and explore official municipal integration.
 
@@ -263,7 +258,7 @@ Prepared manifests (`docs/diagrams/deployment_architecture.mmd`, `docs/DEPLOYMEN
 
 ## Section 29 — Conclusion and References
 
-CivicFix AI delivers a well-structured, security-conscious, and HCI-guided foundation for multimodal community complaint management, cleanly separating probabilistic AI assistance from deterministic priority rules and human authority decisions. While all 22 backend/E2E/security automated tests pass on SQLite with mocked Gemini, final live verification requires provisioning the target Node.js, PostgreSQL/PostGIS, and Gemini runtime services.
+CivicFix AI delivers a well-structured, security-conscious, and HCI-guided foundation for multimodal community complaint management, cleanly separating probabilistic AI assistance from deterministic priority rules and human authority decisions. All `25` backend `pytest` cases, `4` frontend unit tests, production Vite build (`0` npm vulnerabilities), and live Chrome Playwright workflows pass locally, while final live cloud verification awaits provisioning PostgreSQL/PostGIS, Gemini, Supabase, and hosting credentials.
 
 ### References (IEEE Format — Consulted Technologies & Standards)
 1. FastAPI Documentation, "FastAPI Framework," [Online]. Available: https://fastapi.tiangolo.com/

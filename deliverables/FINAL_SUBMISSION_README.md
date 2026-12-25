@@ -1,6 +1,8 @@
 # CivicFix AI — Final Academic Submission README
 
 **Project Title:** CivicFix AI: An Intelligent Multimodal Community Complaint Classification, Prioritization and Resolution Management System  
+**Institution:** Institute of Management Sciences (IMSciences), Peshawar — Department of Computer Science (`Computer Science`)  
+**Submitted By:** Javeria Sami (`230301409`) | **Supervisor:** Maimoona Khilji | **Submission Date:** 28 December 2026  
 **Demonstration Scope:** Peshawar, Khyber Pakhtunkhwa, Pakistan *(academic demonstration system; no official municipal integration is claimed)*.
 
 ---
