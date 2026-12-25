@@ -22,7 +22,8 @@ export function AuthorityComplaintDetailPage() {
 
   const [assigneeId, setAssigneeId] = useState('')
   const [teamName, setTeamName] = useState('')
-  const [nextStatus, setNextStatus] = useState<ComplaintStatus>('under_review')
+  const [nextStatus, setNextStatus] = useState<ComplaintStatus>(isTriage ? 'under_review' : 'in_progress')
+  const effectiveNextStatus: ComplaintStatus = isTriage ? nextStatus : 'in_progress'
   const [statusNote, setStatusNote] = useState('')
   const [overridePriority, setOverridePriority] = useState<PriorityLevel>('medium')
   const [overrideCatId, setOverrideCatId] = useState('')
@@ -119,7 +120,7 @@ export function AuthorityComplaintDetailPage() {
   const statusMutation = useMutation({
     mutationFn: () =>
       complaintsService.transitionStatus(id!, {
-        new_status: nextStatus,
+        new_status: effectiveNextStatus,
         note: statusNote.trim() || undefined,
       }),
     onSuccess: async () => {
@@ -357,7 +358,7 @@ export function AuthorityComplaintDetailPage() {
           <div className="rounded-[16px] border border-[#E7EDF2] bg-white p-5 space-y-3">
             <h2 className="text-base font-bold text-[#142B45]">Update Status</h2>
             <select
-              value={nextStatus}
+              value={effectiveNextStatus}
               onChange={(e) => setNextStatus(e.target.value as ComplaintStatus)}
               aria-label="New status"
               className="w-full min-h-[44px] rounded-[10px] border border-[#D0D5DD] bg-white px-3 text-sm"

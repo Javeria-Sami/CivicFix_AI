@@ -95,7 +95,14 @@ def test_full_complaint_lifecycle_and_rbac(client: TestClient, db_session: Sessi
         headers={"Authorization": f"Bearer {cit1_tok}"},
     ).status_code == 409
 
-    # 7. Field Staff moves assigned -> in_progress, but cannot directly resolve
+    # 7. Field Staff cannot move assigned -> under_review, can move assigned -> in_progress, and cannot directly resolve
+    bad_staff_transition = client.post(
+        f"/api/v1/complaints/{comp_id}/status",
+        json={"new_status": "under_review"},
+        headers={"Authorization": f"Bearer {staff_tok}"},
+    )
+    assert bad_staff_transition.status_code == 403
+
     prog_res = client.post(
         f"/api/v1/complaints/{comp_id}/status",
         json={"new_status": "in_progress", "note": "Crew on site."},
