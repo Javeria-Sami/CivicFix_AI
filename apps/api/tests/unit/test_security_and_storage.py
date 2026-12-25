@@ -31,9 +31,13 @@ def test_jwt_lifecycle_and_expiry():
         decode_access_token("not.a.valid.jwt")
 
 
-def test_settings_cors_comma_parsing():
+def test_settings_cors_comma_parsing(monkeypatch):
     cfg = Settings(cors_origins="http://localhost:5173, https://civicfix.vercel.app")
     assert cfg.cors_origins == ["http://localhost:5173", "https://civicfix.vercel.app"]
+
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+    env_cfg = Settings()
+    assert env_cfg.cors_origins == ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 
 def test_image_validation_magic_bytes_and_size():

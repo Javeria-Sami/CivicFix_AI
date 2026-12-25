@@ -34,24 +34,24 @@ def seed_demo_data(db: Session) -> None:
     fs_role = db.scalar(select(Role).where(Role.slug == "field_staff"))
     assert cit_role and off_role and fs_role
 
-    demo_citizen = db.scalar(select(User).where(User.email == "demo.citizen@civicfix.local"))
+    demo_citizen = db.scalar(select(User).where(User.email == "demo.citizen@civicfix.example"))
     if demo_citizen is None:
         demo_citizen = User(
             role_id=cit_role.id,
             full_name="Demo Citizen (Peshawar)",
-            email="demo.citizen@civicfix.local",
+            email="demo.citizen@civicfix.example",
             password_hash=hash_password("DemoCitizen123!"),
             is_active=True,
         )
         db.add(demo_citizen)
         db.flush()
 
-    demo_officer = db.scalar(select(User).where(User.email == "demo.officer@civicfix.local"))
+    demo_officer = db.scalar(select(User).where(User.email == "demo.officer@civicfix.example"))
     if demo_officer is None:
         demo_officer = User(
             role_id=off_role.id,
             full_name="Demo Complaint Officer",
-            email="demo.officer@civicfix.local",
+            email="demo.officer@civicfix.example",
             password_hash=hash_password("DemoOfficer123!"),
             is_active=True,
         )

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Annotated, Any
 from pydantic import field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -20,13 +20,13 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
 
     # CORS
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
 
     # Storage
     storage_provider: str = "local"
     storage_local_dir: str = "./uploads"
     max_upload_mb: int = 5
-    allowed_image_types: list[str] = ["image/jpeg", "image/png", "image/webp"]
+    allowed_image_types: Annotated[list[str], NoDecode] = ["image/jpeg", "image/png", "image/webp"]
     supabase_url: str = ""
     supabase_storage_bucket: str = "civicfix-private"
     supabase_service_role_key: str = ""
