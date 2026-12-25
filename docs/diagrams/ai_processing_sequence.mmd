@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant C as Citizen Browser
+    participant API as FastAPI Backend
+    participant DB as PostgreSQL/PostGIS
+    participant ST as Storage Backend
+    participant AI as AI Pipeline
+    participant GEM as Google Gemini API
+
+    C->>API: POST /api/v1/complaints
+    API->>DB: Insert Complaint (status=submitted, ai_status=pending)
+    DB-->>API: Saved Complaint + tracking_code
+    API->>AI: run_ai_pipeline_for_complaint()
+    AI->>ST: Read image bytes (if attached)
+    AI->>GEM: Multimodal Image + Classification + Summary + Embedding
+    alt Gemini Available & Valid JSON
+        GEM-->>AI: Structured JSON + Vector
+        AI->>DB: ST_DWithin 250m + Cosine Similarity -> DuplicateMatch
+    else Disabled / Timeout / Error
+        AI-->>AI: Mark ai_status = unavailable / failed
+    end
+    AI->>AI: Compute Deterministic Priority (0-100, v1.0)
+    AI->>DB: Persist versioned AIAnalysis
+    API-->>C: 201 Created (ComplaintOut + tracking_code)

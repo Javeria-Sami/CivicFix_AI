@@ -1,0 +1,14 @@
+erDiagram
+    ROLES ||--o{ USERS : assigns
+    USERS ||--o{ COMPLAINTS : reports
+    COMPLAINT_CATEGORIES ||--o{ COMPLAINTS : categorizes
+    COMPLAINTS ||--o{ COMPLAINT_IMAGES : has
+    COMPLAINTS ||--o{ AI_ANALYSES : analyzed_by
+    COMPLAINTS ||--o{ DUPLICATE_MATCHES : source_of
+    COMPLAINTS ||--o{ DUPLICATE_MATCHES : candidate_for
+    COMPLAINTS ||--o{ COMPLAINT_ASSIGNMENTS : assigned_via
+    USERS ||--o{ COMPLAINT_ASSIGNMENTS : assigned_to
+    COMPLAINTS ||--o{ COMPLAINT_STATUS_HISTORY : logs
+    USERS ||--o{ COMPLAINT_STATUS_HISTORY : changed_by
+    COMPLAINTS ||--o{ RESOLUTION_EVIDENCE : resolved_with
+    USERS ||--o{ NOTIFICATIONS : receives

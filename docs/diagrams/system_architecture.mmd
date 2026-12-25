@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph Clients["Client Browsers"]
+        CB["Citizen Browser (React 18 + TypeScript + Leaflet)"]
+        AB["Authority Browser (React 18 + TypeScript + Leaflet)"]
+    end
+    subgraph Frontend["Frontend SPA (Vercel)"]
+        WEB["CivicFix Web App (/apps/web)"]
+    end
+    subgraph Backend["FastAPI Backend (/apps/api)"]
+        API["REST API /api/v1"]
+        AUTH["Argon2id + PyJWT + 4-Role RBAC"]
+        COMP["Complaint, Lifecycle & Assignment Services"]
+        AI["AI Orchestrator (Classification, Summary, Image, Embeddings)"]
+        DUP["Hybrid Duplicate Detector (PostGIS + Cosine)"]
+        PRIO["Deterministic Priority Engine (v1.0)"]
+        STOR["Storage Abstraction (Local / Supabase)"]
+    end
+    subgraph Data["Data & External Providers"]
+        DB[("PostgreSQL 16 + PostGIS 3.4")]
+        OBJ[("Private Object Storage")]
+        GEM["Google Gemini API (Server-Side Only)"]
+    end
+    CB --> WEB
+    AB --> WEB
+    WEB -->|"HTTPS JSON + Bearer JWT"| API
+    API --> AUTH
+    API --> COMP
+    API --> STOR
+    COMP --> AI
+    COMP --> DUP
+    COMP --> PRIO
+    COMP --> DB
+    DUP --> DB
+    STOR --> OBJ
+    AI -->|"Server API Key"| GEM

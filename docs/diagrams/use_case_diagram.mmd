@@ -1,0 +1,34 @@
+flowchart LR
+    CIT(["Citizen"])
+    FS(["Field Staff"])
+    CO(["Complaint Officer"])
+    AA(["Authority Administrator"])
+
+    UC1["Register & Login"]
+    UC2["Submit Complaint + Photo + Map Pin"]
+    UC3["Track Complaint & History"]
+    UC4["View Privacy-Safe Community Map"]
+    UC5["Review AI Analysis & Override"]
+    UC6["Confirm / Dismiss Duplicate Candidates"]
+    UC7["Assign Field Staff & Update Status"]
+    UC8["Add Progress Notes & Resolution Evidence"]
+    UC9["Manage Staff & Categories"]
+    UC10["View Analytics & Authority Map"]
+
+    CIT --> UC1
+    CIT --> UC2
+    CIT --> UC3
+    CIT --> UC4
+    FS --> UC1
+    FS --> UC8
+    CO --> UC1
+    CO --> UC5
+    CO --> UC6
+    CO --> UC7
+    CO --> UC10
+    AA --> UC1
+    AA --> UC5
+    AA --> UC6
+    AA --> UC7
+    AA --> UC9
+    AA --> UC10

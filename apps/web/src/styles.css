@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cfx-bg-surface: #ffffff;
+  --cfx-bg-canvas: #f4f7fa;
+  --cfx-bg-highlight: #e9f4ef;
+  --cfx-navy: #142b45;
+  --cfx-emerald: #16845b;
+  --cfx-emerald-hover: #126b49;
+  --cfx-text-body: #344054;
+  --cfx-amber: #f0b429;
+  --cfx-red: #d94b4b;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--cfx-bg-canvas);
+    color: var(--cfx-text-body);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #142b45;
+    outline-offset: 2px;
+  }
+}
+
+.leaflet-container {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  z-index: 1;
+}

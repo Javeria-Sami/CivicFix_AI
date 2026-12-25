@@ -1,0 +1,13 @@
+flowchart TD
+    A["New Complaint + Embedding Vector"] --> B["Spatial Filter: PostGIS ST_DWithin <= 250m (30 days, excl. self & rejected)"]
+    B --> C{"Candidate has Latest Embedding?"}
+    C -->|No| D["Skip Candidate"]
+    C -->|Yes| E["Compute Cosine Similarity"]
+    E --> F{"Similarity >= 0.70 AND Compatible Category?"}
+    F -->|No| D
+    F -->|Yes| G{"Distance <= 75m AND Sim >= 0.82 AND Same Category?"}
+    G -->|Yes| H["Label: strong"]
+    G -->|No| I["Label: possible"]
+    H --> J["Persist DuplicateMatch (review_status=pending_review)"]
+    I --> J
+    J --> K["Officer Reviews: Confirm or Dismiss (Never Auto-Merged)"]

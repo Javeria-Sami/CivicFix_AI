@@ -1,0 +1,10 @@
+flowchart TD
+    A["Citizen opens /citizen/report"] --> B["Step 1: Select 1 of 5 Categories"]
+    B --> C["Step 2: Enter Title & Description (>= 10 chars)"]
+    C --> D["Step 3: Optional Photo (JPEG/PNG/WebP <= 5 MB)"]
+    D --> E["Step 4: Select Location on Leaflet Map / Optional GPS"]
+    E --> F["Step 5: Review Summary & Click Submit"]
+    F --> G["Backend Validates Input & Saves Complaint (status=submitted)"]
+    G --> H["Optional Image Validated via Pillow & Stored Privately"]
+    H --> I["AI Pipeline Triggered (Non-Blocking Fallback if Unavailable)"]
+    I --> J["Citizen Receives Unique Tracking Code (CFX-YYYY-XXXXXX)"]

@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "EVAL-01",
+    "title": "Deep pothole on University Road",
+    "description": "Large pothole near the University Road BRT station causing traffic slowdowns.",
+    "expected_category": "road_damage"
+  },
+  {
+    "case_id": "EVAL-02",
+    "title": "Cracked asphalt in Hayatabad",
+    "description": "Road surface has collapsed near Phase 3 chowk creating a hazard for motorcycles.",
+    "expected_category": "road_damage"
+  },
+  {
+    "case_id": "EVAL-03",
+    "title": "Overflowing waste bin",
+    "description": "Garbage has piled up for four days outside the Saddar market entrance.",
+    "expected_category": "garbage_accumulation"
+  },
+  {
+    "case_id": "EVAL-04",
+    "title": "Illegal dumping near school",
+    "description": "Uncollected household trash bags blocking the footpath beside the primary school.",
+    "expected_category": "garbage_accumulation"
+  },
+  {
+    "case_id": "EVAL-05",
+    "title": "Broken water supply pipe",
+    "description": "Clean drinking water is leaking continuously from a burst main pipe on GT Road.",
+    "expected_category": "water_leakage"
+  },
+  {
+    "case_id": "EVAL-06",
+    "title": "Valve leakage",
+    "description": "Water supply valve at street corner is spraying water into the lane.",
+    "expected_category": "water_leakage"
+  },
+  {
+    "case_id": "EVAL-07",
+    "title": "Blocked storm drain",
+    "description": "Sewerage drain is overflowing with dirty wastewater onto the street in Gulbahar.",
+    "expected_category": "drainage_sewerage"
+  },
+  {
+    "case_id": "EVAL-08",
+    "title": "Clogged gutter",
+    "description": "Standing sewage water after rain because the roadside drainage channel is blocked.",
+    "expected_category": "drainage_sewerage"
+  },
+  {
+    "case_id": "EVAL-09",
+    "title": "Dark street at night",
+    "description": "Three consecutive streetlights on Tehkal Road have not turned on for a week.",
+    "expected_category": "damaged_streetlights"
+  },
+  {
+    "case_id": "EVAL-10",
+    "title": "Broken lamppost",
+    "description": "Streetlight pole was hit by a vehicle and the lamp housing is hanging down.",
+    "expected_category": "damaged_streetlights"
+  }
+]

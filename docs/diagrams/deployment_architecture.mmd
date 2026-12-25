@@ -1,0 +1,6 @@
+flowchart LR
+    USER["Users (Desktop / Mobile)"] -->|HTTPS| VERCEL["Vercel Static Hosting (apps/web + vercel.json)"]
+    VERCEL -->|"REST /api/v1"| RENDER["Render Python ASGI (apps/api + render.yaml)"]
+    RENDER --> PG[("Managed PostgreSQL 16 + PostGIS 3.4")]
+    RENDER --> SUPA[("Supabase Private Storage Bucket")]
+    RENDER --> GEM["Google Gemini API (Server-Side Key)"]

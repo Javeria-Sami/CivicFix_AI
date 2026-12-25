@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> submitted : Citizen submits
+    submitted --> under_review : Officer / Admin
+    submitted --> assigned : Officer / Admin
+    submitted --> rejected : Officer / Admin (note required)
+    under_review --> assigned : Officer / Admin
+    under_review --> rejected : Officer / Admin (note required)
+    assigned --> in_progress : Assigned Field Staff / Officer / Admin
+    assigned --> under_review : Officer / Admin
+    in_progress --> resolved : Officer / Admin
