@@ -1,23 +1,15 @@
 # CivicFix AI — Project Status
 
-**Current Phase:** Phase 12 — Functional Gap Closure, Release Candidate Hardening & Final Handover  
-**Overall Decision:** **READY FOR DEMONSTRATION WITH DOCUMENTED LIMITATIONS**  
+**Current Phase:** Phase 17 — Final Academic Information Integration, Document Polish, Submission Release & Defense Handover  
+**Phase 17 Decision:** **B. READY WITH DOCUMENTED USER-DEPENDENT PLACEHOLDERS**  
 **Last Updated:** 2026-12-25
 
-## Completed Milestones
-- **Phases 0–2:** Repository audit, SRS, architecture, database design, and UI/UX design system complete.
-- **Phases 3–5:** FastAPI backend (`/api/v1`), SQLAlchemy 2.x models, Alembic `0001` & `0002`, 22 React/TypeScript screens, and modular Gemini AI + deterministic priority + hybrid duplicate detection implemented.
-- **Phases 6–8:** Integration hardening, academic report PDF, user guide PDF, 15-slide PPTX, 8 Mermaid diagrams, and viva/demo materials completed.
-- **Phases 9–11:** Portable Node.js LTS `v22.12.0` (`npm.cmd 10.9.0`), `tsc --noEmit`, `vite build`, live FastAPI + Vite HTTP verification, and real Google Chrome Playwright walkthrough across all 4 roles & 4 viewports (`1440x900`, `1366x768`, `768x1024`, `390x844`) passed.
-- **Phase 12 (New):**
-  - Implemented `Notification` metadata (`notification_type`, `read_at`) and Alembic migration `0003_notifications_metadata` (verified via `alembic upgrade head --sql`).
-  - Implemented `/api/v1/notifications`, `/api/v1/notifications/unread-count`, `/api/v1/notifications/{notification_id}/read`, `/api/v1/notifications/read-all` with strict per-user ownership isolation (`403` on cross-user access).
-  - Integrated lifecycle notifications (`complaint_submitted`, `complaint_assigned`, `status_changed`, `complaint_resolved`, `complaint_rejected`) inside active complaint transactions.
-  - Wired live notifications UI (`NotificationsPage`, `CitizenLayout` unread badge, `AuthorityLayout` unread badge + `/authority/notifications`).
-  - Regression verified: **23/23 pytest passed** (`SQLite` + mocked Gemini), `tsc --noEmit` passed, `vite build` passed (`1718 modules`), and real Chrome Playwright walkthrough + responsive check passed (`16` screenshots, `0` console errors, `0` HTTP 500s).
+## Final Verified Baseline (Phase 17 Fresh Execution)
+- **Backend (`pytest -v`, `pip check`):** `25/25` passed (`3.16s`), `No broken requirements found.` Offline Alembic `upgrade head --sql` & `downgrade ...:base --sql` exit `0`.
+- **Frontend (`npm ci`, `typecheck`, `test`, `build`, `audit`):** `0` errors, `4/4` unit tests passed, `1811` modules built (`3.71s`), **`0` npm vulnerabilities**.
+- **Browser & Responsive:** Fresh Chrome Playwright walkthrough passed (`0` console errors, `0` HTTP 500s, `overflow: false` at `1440x900`, `1366x768`, `768x1024`, `390x844`).
+- **Submission Package:** `deliverables/FINAL_SUBMISSION_README.md`, `docs/USER_INFORMATION_REQUIRED.md`, `docs/PHASE_17_DEFENSE_RUNBOOK.md`, PDFs (`8`p report, `2`p user guide), PPTX (`15` slides), and `16` screenshots verified.
 
-## Documented External & Academic Limitations
-1. **Live PostgreSQL + PostGIS:** Not verified on this Windows host (`psql`/`docker` unavailable); verified via SQLite tests and offline `alembic upgrade head --sql`.
-2. **Live Google Gemini API:** Not verified (`GEMINI_API_KEY` not configured); verified via mocked Gemini SDK tests and graceful `AI_ENABLED=false` fallback.
-3. **Live Supabase Storage & Cloud Deployment:** Local filesystem storage verified; Supabase Storage, Vercel, and Render deployment pending external credentials.
-4. **Institutional Placeholders:** University, department, student names/IDs, and supervisor details remain placeholders pending user input (`docs/PHASE_8_REQUIRED_USER_INFORMATION.md`).
+## Remaining User-Dependent Placeholders & External Blockers
+1. **Institutional Metadata:** University, department, degree, student name(s)/ID(s), supervisor, submission date, and signatures (`docs/USER_INFORMATION_REQUIRED.md`).
+2. **External Services:** Live PostgreSQL 16 + PostGIS 3.4, `GEMINI_API_KEY`, Supabase Storage, and Vercel/Render public deployment remain unprovisioned.

@@ -50,7 +50,7 @@ export const categoryCreateSchema = z.object({
   slug: z.string().min(2).max(64).regex(/^[a-z0-9_]+$/, 'Use lowercase letters, numbers, and underscores only.'),
   name: z.string().min(2).max(100),
   description: z.string().max(500).optional().or(z.literal('')),
-  default_priority_weight: z.coerce.number().int().min(1).max(50),
+  default_priority_weight: z.number().int().min(1).max(50),
 })
 
 export type LoginFormValues = z.infer<typeof loginSchema>

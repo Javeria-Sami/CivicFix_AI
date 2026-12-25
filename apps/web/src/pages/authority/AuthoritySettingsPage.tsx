@@ -83,7 +83,7 @@ export function AuthoritySettingsPage() {
           </div>
           <div>
             <label htmlFor="cat-weight" className="block text-xs font-semibold text-[#142B45]">Priority weight (1–50)</label>
-            <input id="cat-weight" type="number" {...register('default_priority_weight')} className="mt-1 w-full min-h-[44px] rounded-[10px] border border-[#D0D5DD] px-3 text-sm" />
+            <input id="cat-weight" type="number" {...register('default_priority_weight', { valueAsNumber: true })} className="mt-1 w-full min-h-[44px] rounded-[10px] border border-[#D0D5DD] px-3 text-sm" />
           </div>
         </div>
         <Button type="submit" isLoading={isSubmitting}>Add Category</Button>

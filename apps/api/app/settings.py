@@ -61,6 +61,9 @@ class Settings(BaseSettings):
                 raise ValueError("Production requires a strong JWT_SECRET_KEY (>= 32 characters).")
             if "civicfix_dev" in self.database_url:
                 raise ValueError("Production cannot use default development DATABASE_URL credentials.")
+            if self.storage_provider.lower() == "supabase":
+                if not self.supabase_url.strip() or not self.supabase_service_role_key.strip():
+                    raise ValueError("Production with STORAGE_PROVIDER=supabase requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.")
         return self
 
     @property

@@ -12,10 +12,15 @@ from app.settings import settings
 
 configure_logging()
 
+_is_prod = settings.app_env.lower() == "production"
+
 app = FastAPI(
     title="CivicFix AI API",
     version="0.2.0",
     description="Backend API for CivicFix AI Community Complaint Classification, Prioritization and Resolution Management.",
+    docs_url=None if _is_prod else "/docs",
+    redoc_url=None if _is_prod else "/redoc",
+    openapi_url=None if _is_prod else "/openapi.json",
 )
 
 app.add_middleware(

@@ -66,7 +66,7 @@ def upgrade() -> None:
     )
     op.create_index("ix_complaint_categories_slug", "complaint_categories", ["slug"], unique=True)
 
-    geog_type = Geography(geometry_type="POINT", srid=4326) if is_pg else sa.Text()
+    geog_type = Geography(geometry_type="POINT", srid=4326, spatial_index=False) if is_pg else sa.Text()
     op.create_table(
         "complaints",
         sa.Column("id", sa.UUID(), nullable=False),
