@@ -10,20 +10,44 @@ from app.settings import Settings
 from app.storage.supabase_adapter import SupabaseStorageBackend
 
 
-def test_production_settings_guardrails() -> None:
+def test_production_settings_guardrails(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("VERCEL", raising=False)
+    monkeypatch.delenv("VERCEL_ENV", raising=False)
+
     with pytest.raises(ValueError, match="JWT_SECRET_KEY"):
         Settings(
             app_env="production",
             jwt_secret_key="dev-only-insecure-secret-change-in-production-32chars",
             database_url="postgresql+psycopg://produser:strongpass@db.example.com:5432/civicfix",
-            storage_provider="local",
+            storage_provider="supabase",
+            supabase_url="https://demo.supabase.co",
+            supabase_storage_bucket="civicfix-private",
+            supabase_service_role_key="service-role-secret",
         )
 
-    with pytest.raises(ValueError, match="DATABASE_URL"):
+    for bad_db_url in (
+        "",
+        "postgresql+psycopg://civicfix:civicfix_dev@localhost:5432/civicfix",
+        "postgresql+psycopg://produser:strongpass@localhost:5432/civicfix",
+        "postgresql+psycopg://produser:strongpass@127.0.0.1:5432/civicfix",
+        "sqlite+pysqlite:///./civicfix.db",
+    ):
+        with pytest.raises(ValueError, match="DATABASE_URL"):
+            Settings(
+                app_env="production",
+                jwt_secret_key="A" * 40,
+                database_url=bad_db_url,
+                storage_provider="supabase",
+                supabase_url="https://demo.supabase.co",
+                supabase_storage_bucket="civicfix-private",
+                supabase_service_role_key="service-role-secret",
+            )
+
+    with pytest.raises(ValueError, match="STORAGE_PROVIDER=supabase"):
         Settings(
             app_env="production",
             jwt_secret_key="A" * 40,
-            database_url="postgresql+psycopg://civicfix:civicfix_dev@localhost:5432/civicfix",
+            database_url="postgresql+psycopg://produser:strongpass@db.example.com:5432/civicfix",
             storage_provider="local",
         )
 
@@ -37,12 +61,36 @@ def test_production_settings_guardrails() -> None:
             supabase_service_role_key="",
         )
 
+    # Vercel runtime must enforce strict guardrails even if APP_ENV is unset (defaults to development)
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_ENV", "preview")
+    with pytest.raises(ValueError, match="JWT_SECRET_KEY"):
+        Settings()
+
+    valid_vercel = Settings(
+        jwt_secret_key="A" * 40,
+        database_url="postgresql+psycopg://produser:strongpass@db.example.com:6543/postgres",
+        storage_provider="supabase",
+        supabase_url="https://demo.supabase.co",
+        supabase_storage_bucket="civicfix-private-preview",
+        supabase_service_role_key="service-role-secret",
+    )
+    assert valid_vercel.storage_provider == "supabase"
+    monkeypatch.delenv("VERCEL", raising=False)
+    monkeypatch.delenv("VERCEL_ENV", raising=False)
+
+    # Local development defaults remain preserved
+    local_dev = Settings()
+    assert local_dev.app_env == "development"
+    assert local_dev.storage_provider == "local"
+
     valid = Settings(
         app_env="production",
         jwt_secret_key="A" * 40,
         database_url="postgresql+psycopg://produser:strongpass@db.example.com:5432/civicfix",
         storage_provider="supabase",
         supabase_url="https://demo.supabase.co",
+        supabase_storage_bucket="civicfix-private",
         supabase_service_role_key="service-role-secret",
     )
     assert valid.app_env == "production"

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from typing import Annotated, Any
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -56,14 +57,33 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _validate_production_secrets(self) -> "Settings":
-        if self.app_env.lower() == "production":
+        is_vercel = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") in {"production", "preview"}
+        if self.app_env.lower() == "production" or is_vercel:
             if not self.jwt_secret_key or "dev-only" in self.jwt_secret_key or len(self.jwt_secret_key) < 32:
-                raise ValueError("Production requires a strong JWT_SECRET_KEY (>= 32 characters).")
-            if "civicfix_dev" in self.database_url:
-                raise ValueError("Production cannot use default development DATABASE_URL credentials.")
-            if self.storage_provider.lower() == "supabase":
-                if not self.supabase_url.strip() or not self.supabase_service_role_key.strip():
-                    raise ValueError("Production with STORAGE_PROVIDER=supabase requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.")
+                raise ValueError("Production/Vercel requires a strong JWT_SECRET_KEY (>= 32 characters).")
+
+            db_url = (self.database_url or "").strip()
+            db_url_lower = db_url.lower()
+            if (
+                not db_url
+                or "civicfix_dev" in db_url_lower
+                or "localhost" in db_url_lower
+                or "127.0.0.1" in db_url_lower
+                or db_url_lower.startswith("sqlite")
+            ):
+                raise ValueError("Production/Vercel requires a non-local PostgreSQL DATABASE_URL.")
+
+            if self.storage_provider.lower() != "supabase":
+                raise ValueError("Production/Vercel requires STORAGE_PROVIDER=supabase.")
+            if (
+                not self.supabase_url.strip()
+                or not self.supabase_storage_bucket.strip()
+                or not self.supabase_service_role_key.strip()
+            ):
+                raise ValueError(
+                    "Production/Vercel with STORAGE_PROVIDER=supabase requires "
+                    "SUPABASE_URL, SUPABASE_STORAGE_BUCKET, and SUPABASE_SERVICE_ROLE_KEY."
+                )
         return self
 
     @property
