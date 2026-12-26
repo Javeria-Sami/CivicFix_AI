@@ -124,6 +124,14 @@ def test_supabase_storage_adapter_mocked_private_flow() -> None:
         with pytest.raises(NotFoundError):
             adapter.read_bytes("complaints/1/missing.png")
 
+    secret_adapter = SupabaseStorageBackend(
+        url="https://demo.supabase.co",
+        bucket="civicfix-private-preview",
+        service_role_key="sb_secret_example_key_value",
+    )
+    assert secret_adapter.headers == {"apikey": "sb_secret_example_key_value"}
+    assert "Authorization" not in secret_adapter.headers
+
     with patch("app.storage.supabase_adapter.httpx.delete") as mock_del:
         mock_del.return_value = SimpleNamespace(status_code=200)
         adapter.delete("complaints/1/photo.png")

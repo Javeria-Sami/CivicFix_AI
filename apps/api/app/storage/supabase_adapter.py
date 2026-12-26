@@ -17,10 +17,17 @@ class SupabaseStorageBackend(StorageBackend):
             )
         self.base_url = url.rstrip("/")
         self.bucket = bucket
-        self.headers = {
-            "Authorization": f"Bearer {service_role_key}",
-            "apikey": service_role_key,
-        }
+        key = service_role_key.strip()
+        if key.startswith("sb_secret_"):
+            # Supabase secret keys are not JWTs; sending them as Bearer tokens causes 401 errors.
+            self.headers = {
+                "apikey": key,
+            }
+        else:
+            self.headers = {
+                "Authorization": f"Bearer {key}",
+                "apikey": key,
+            }
 
     def save_bytes(self, key: str, data: bytes, content_type: str) -> str:
         endpoint = f"{self.base_url}/storage/v1/object/{self.bucket}/{key}"
