@@ -1,6 +1,8 @@
 import type { ApiErrorBody } from '@/types/api'
 
-const RAW_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000/api/v1'
+const RAW_BASE =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
+  (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '/api/v1')
 export const API_BASE_URL = RAW_BASE.endsWith('/api/v1') ? RAW_BASE : `${RAW_BASE.replace(/\/+$/, '')}/api/v1`
 
 const TOKEN_STORAGE_KEY = 'civicfix_access_token'
