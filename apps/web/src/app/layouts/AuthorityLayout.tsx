@@ -46,8 +46,8 @@ export function AuthorityLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const handleLogout = async () => {
+    navigate('/authority/login', { replace: true })
     await logout()
-    navigate('/authority/login')
   }
 
   const role = user?.role.slug
